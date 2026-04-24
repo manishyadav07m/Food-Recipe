@@ -10,7 +10,7 @@ const Sidebar = () => {
 
   return (
     <nav
-      className={`fixed top-0 right-0 h-full w-full sm:w-[280px] bg-white z-[1000] p-6 shadow-xl transform transition-transform duration-300 ease-in-out ${
+      className={`fixed top-0 right-0 h-full w-full sm:w-[320px] bg-[#09090b]/95 backdrop-blur-3xl border-l border-white/10 z-[1000] p-8 shadow-2xl transform transition-transform duration-500 ease-out ${
         isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
       }`}
     >
@@ -18,19 +18,20 @@ const Sidebar = () => {
       <button
         type="button"
         onClick={closeSidebar}
-        className="absolute top-4 right-4 text-orange-600 hover:text-gray-800 transition-colors duration-300"
+        className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors duration-300 p-2 hover:bg-white/5 rounded-full"
       >
-        <ImCancelCircle size={24} />
+        <ImCancelCircle size={22} />
       </button>
 
       {/* Category Links */}
       <div className="mt-16">
-        <ul className="space-y-3">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-6">Categories</h3>
+        <ul className="space-y-2">
           {categories?.map(({ idCategory, strCategory }) => (
-            <li key={idCategory} className="border-b border-black/10 pb-1">
+            <li key={idCategory}>
               <Link
                 to={`/meal/category/${strCategory}`}
-                className="block text-sm tracking-wide opacity-90 hover:text-orange-600 transition-colors duration-300"
+                className="block text-sm font-medium tracking-wide text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg px-4 py-2.5 transition-all duration-200"
                 onClick={closeSidebar}
               >
                 {strCategory}

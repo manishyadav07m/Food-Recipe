@@ -42,7 +42,7 @@ const MealDetailsPage = () => {
   }
 
   return (
-    <main className='overflow-x-hidden bg-gray-100 py-10'>
+    <main className='overflow-x-hidden min-h-screen py-16 text-gray-200'>
       {mealLoading ? <Loader /> : <MealSingle meal={singleMeal} />}
       {categoryLoading ? <Loader /> : <CategoryList categories={categories} />}
     </main>

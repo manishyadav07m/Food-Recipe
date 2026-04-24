@@ -27,19 +27,18 @@ const SearchForm = () => {
   }
 
   return (
-    <form className='flex items-center my-4' onSubmit={handleSearchResult}>
+    <form className='flex w-full items-center my-4' onSubmit={handleSearchResult}>
       <input
         type="text"
-        placeholder='Search recipes here ...'
+        placeholder='Search recipes...'
         onChange={handleSearchTerm}
-        className='shadow-lg min-w-[300px] text-gray-700 text-base h-[55px] px-8 rounded-full mr-3 focus:outline-none'
+        className='bg-white/[0.03] border border-white/10 backdrop-blur-md shadow-inner text-gray-200 placeholder-gray-500 text-sm md:text-base w-full h-[55px] px-6 rounded-l-2xl focus:outline-none focus:border-primary/50 focus:bg-white/[0.05] transition-all duration-300'
       />
       <button
         type="submit"
-        className='w-[55px] h-[55px] bg-orange-500 hover:bg-white rounded-full relative transition-all duration-300 flex items-center justify-center group'
+        className='h-[55px] px-6 bg-white/[0.05] border border-l-0 border-white/10 hover:border-primary/50 hover:text-primary rounded-r-2xl transition-all duration-300 flex items-center justify-center group'
       >
-        <BsSearch className='text-white group-hover:text-orange-500 transition-all transform group-hover:scale-90' size={20} />
-        <span className="absolute inset-0 border border-white rounded-full"></span>
+        <BsSearch className='text-gray-400 group-hover:text-primary transition-colors' size={20} />
       </button>
     </form>
   );
