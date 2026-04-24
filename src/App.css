@@ -1,3 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#09090b] text-gray-300 min-h-screen font-sans;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Subtle lighting effect */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20%; left: 20%; width: 60vw; height: 60vh;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.02] backdrop-blur-xl border border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.4)] rounded-2xl transition-all duration-500 ease-out;
+  }
+  
+  .glass-card:hover {
+    @apply border-white/[0.15] bg-white/[0.04] shadow-glow transform -translate-y-1;
+  }
+
+  .premium-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-400;
+  }
+  
+  .btn-primary {
+    @apply relative overflow-hidden rounded-full font-medium text-white px-6 py-2 transition-all duration-300 bg-primary/10 border border-primary/30 hover:border-primary hover:bg-primary/20 hover:shadow-glow;
+  }
+}

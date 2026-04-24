@@ -3,21 +3,14 @@ import { Link } from 'react-router-dom';
 
 const CategoryList = ({ categories }) => {
   return (
-    <div className="py-20 bg-gray-100">
-      <div className="max-w-7xl mx-auto px-4">
-        <h2 className="uppercase mb-12 font-bold tracking-[4px] text-2xl py-1 relative after:content-[''] after:absolute after:top-full after:left-0 after:h-1 after:w-20 after:bg-orange-500">
-          Categories
-        </h2>
+    <div className="py-16 text-gray-200">
+      <div className="max-w-[1320px] mx-auto px-6">
+        <div className="mb-10 flex items-center">
+          <span className="w-2 h-8 bg-primary rounded-full mr-4"></span>
+          <h2 className="font-bold tracking-tight text-3xl text-gray-100">Categories</h2>
+        </div>
 
-        <section
-          className="
-            grid gap-y-6 justify-center
-            sm:grid-cols-2 sm:gap-x-6
-            md:grid-cols-3
-            lg:grid-cols-4
-            xl:grid-cols-5
-          "
-        >
+        <section className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {categories?.map((category) => {
             const { idCategory: id, strCategory: title, strCategoryThumb: thumbnail } = category;
 
@@ -25,24 +18,18 @@ const CategoryList = ({ categories }) => {
               <Link
                 to={`/meal/category/${title}`}
                 key={id}
-                className="
-                  bg-white relative mx-auto my-3 shadow-md rounded
-                  flex items-center justify-center
-                  transition-transform duration-300 hover:scale-95
-                "
+                className="glass-card group relative flex flex-col items-center justify-center overflow-hidden border-white/5 bg-white/[0.02]"
               >
-                <div className="h-[150px] w-full relative flex items-center justify-center overflow-hidden">
+                <div className="h-44 w-full relative flex items-center justify-center p-4">
                   <img
                     src={thumbnail}
                     alt={title}
-                    className="p-3 transition-transform duration-300 ease-in-out hover:scale-105"
+                    className="w-full h-full object-contain filter brightness-90 group-hover:scale-110 group-hover:brightness-110 transition-all duration-500 ease-out drop-shadow-lg"
                   />
-                  <div
-                    className="
-                      absolute top-1.5 right-1.5 px-2 py-[2px] rounded shadow-md bg-orange-500 transition-all duration-300 opacity-100
-                    "
-                  >
-                    <h3 className="text-white text-[11px] font-semibold tracking-wider uppercase">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/80 via-transparent to-transparent opacity-60"></div>
+                  
+                  <div className="absolute bottom-4 left-0 w-full text-center">
+                    <h3 className="text-gray-100 text-lg font-semibold tracking-wide group-hover:text-primary transition-colors duration-300 drop-shadow-md">
                       {title}
                     </h3>
                   </div>
